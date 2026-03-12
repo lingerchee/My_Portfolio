@@ -196,17 +196,23 @@ main {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.7) 1px, transparent 0),
-    radial-gradient(circle at 30% 80%, rgba(255, 255, 255, 0.7) 1px, transparent 0),
-    radial-gradient(circle at 60% 30%, rgba(255, 255, 255, 0.6) 1px, transparent 0),
-    radial-gradient(circle at 80% 60%, rgba(255, 255, 255, 0.5) 1px, transparent 0),
-    radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.4) 1px, transparent 0),
-    radial-gradient(circle at 50% 90%, rgba(255, 255, 255, 0.5) 1px, transparent 0),
-    radial-gradient(circle at 90% 20%, rgba(255, 255, 255, 0.6) 1px, transparent 0),
-    radial-gradient(circle at 70% 10%, rgba(255, 255, 255, 0.5) 1px, transparent 0);
-  background-color: #02030a;
-  background-size: cover;
-  opacity: 0.9;
+    linear-gradient(135deg, #020716 0%, #071427 40%, #020716 100%),
+    repeating-linear-gradient(
+      to right,
+      rgba(120, 180, 255, 0.09) 0,
+      rgba(120, 180, 255, 0.09) 1px,
+      transparent 1px,
+      transparent 20px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(120, 180, 255, 0.08) 0,
+      rgba(120, 180, 255, 0.08) 1px,
+      transparent 1px,
+      transparent 20px
+    );
+  background-blend-mode: soft-light, normal;
+  opacity: 0.95;
   z-index: -2;
 }
 
@@ -214,10 +220,11 @@ main {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at top, rgba(124, 92, 255, 0.35), transparent 55%),
-    radial-gradient(circle at bottom, rgba(4, 217, 255, 0.12), transparent 55%);
+  background:
+    radial-gradient(circle at 18% 20%, rgba(0, 255, 194, 0.18), transparent 55%),
+    radial-gradient(circle at 80% 65%, rgba(124, 92, 255, 0.32), transparent 55%);
   mix-blend-mode: screen;
-  opacity: 0.95;
+  opacity: 0.9;
   z-index: -1;
 }
 
@@ -350,6 +357,10 @@ main {
   margin: 0 0 6px;
 }
 
+.section__title--projects {
+  color: #ffd85c;
+}
+
 .section__header p {
   margin: 0;
   color: var(--text-soft);
@@ -395,7 +406,7 @@ main {
 
 .card {
   position: relative;
-  padding: 18px 18px 16px;
+  padding: 14px 18px 16px;
   border-radius: var(--radius-lg);
   background: radial-gradient(
       circle at top left,
@@ -442,6 +453,90 @@ main {
   text-transform: uppercase;
   color: var(--accent-strong);
   margin-bottom: 10px;
+}
+
+.project-card__thumb {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: #050816;
+}
+
+.project-card__thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  opacity: 0.9;
+}
+
+.project-card__thumb--sim {
+  background:
+    radial-gradient(circle at 10% 80%, rgba(0, 255, 194, 0.2) 0, transparent 55%),
+    radial-gradient(circle at 80% 10%, rgba(124, 92, 255, 0.35) 0, transparent 55%),
+    linear-gradient(135deg, #071427, #020716);
+}
+
+.project-card__thumb--sim::after {
+  background-image:
+    linear-gradient(
+      to right,
+      transparent 0,
+      transparent 30%,
+      rgba(255, 255, 255, 0.9) 32%,
+      transparent 34%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.35) 0,
+      rgba(255, 255, 255, 0.35) 1px,
+      transparent 1px,
+      transparent 10px
+    );
+}
+
+.project-card__thumb--cad {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0, 255, 194, 0.2) 0, transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(124, 92, 255, 0.3) 0, transparent 55%),
+    linear-gradient(135deg, #051225, #020716);
+}
+
+.project-card__thumb--cad::after {
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(120, 180, 255, 0.55) 0,
+      rgba(120, 180, 255, 0.55) 1px,
+      transparent 1px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(120, 180, 255, 0.55) 0,
+      rgba(120, 180, 255, 0.55) 1px,
+      transparent 1px,
+      transparent 16px
+    ),
+    radial-gradient(circle at 65% 40%, rgba(255, 255, 255, 0.8) 0, transparent 40%);
+}
+
+.project-card__thumb--lab {
+  background:
+    radial-gradient(circle at 15% 30%, rgba(0, 255, 194, 0.22) 0, transparent 55%),
+    radial-gradient(circle at 80% 70%, rgba(255, 193, 7, 0.3) 0, transparent 55%),
+    linear-gradient(135deg, #061322, #020716);
+}
+
+.project-card__thumb--lab::after {
+  background-image:
+    radial-gradient(circle at 25% 70%, rgba(255, 255, 255, 0.85) 0, transparent 45%),
+    radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.75) 0, transparent 40%),
+    radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.55) 0, transparent 35%);
 }
 
 .project-card__title {
@@ -492,10 +587,9 @@ main {
   border-radius: var(--radius-lg);
   background: radial-gradient(
       circle at top left,
-      rgba(124, 92, 255, 0.1),
-      rgba(5, 8, 22, 0.85)
-    ),
-    rgba(5, 8, 22, 0.94);
+      rgba(255, 255, 255, 0.24),
+      rgba(18, 22, 45, 0.96)
+    );
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: var(--shadow-soft);
 }
